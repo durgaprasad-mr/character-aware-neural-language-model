@@ -60,24 +60,15 @@ def prepare_corpus(path: str, max_chars: int = 20, min_word_freq: int = 1) -> Tu
     word_to_idx, idx_to_word = build_word_vocab(sentences, min_freq=min_word_freq)
     char_to_idx, idx_to_char = build_char_vocab(sentences)
 
-    encoded_sentences: List[List[int]] = []
-    for sent in sentences:
-        encoded = [word_to_idx.get(tok, word_to_idx["<unk>"]) for tok in sent]
-        encoded_sentences.append(encoded)
-
-    # Build per-word character matrices for the first token of each sentence as a lightweight example.
     char_matrix: List[List[int]] = []
-    for sent in sentences:
-        if not sent:
-            continue
-        first_word = sent[0]
-        token_chars = []
-        for ch in first_word[:max_chars]:
-            token_chars.append(char_to_idx.get(ch, char_to_idx["<unk>"]))
-        token_chars += [0] * (max_chars - len(token_chars))
-        char_matrix.append(token_chars)
+    labels: List[int] = []
+    for sentence in sentences:
+        for word, next_word in zip(sentence, sentence[1:]):
+            chars = [char_to_idx[ch] for ch in word[:max_chars]]
+            chars.extend([0] * (max_chars - len(chars)))
+            char_matrix.append(chars)
+            labels.append(word_to_idx.get(next_word, word_to_idx["<unk>"]))
 
-    labels = [word_to_idx.get(sent[0], word_to_idx["<unk>"]) for sent in sentences if sent]
     return word_to_idx, idx_to_word, char_to_idx, idx_to_char, char_matrix, labels
 
 
