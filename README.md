@@ -28,14 +28,7 @@ pip install -r requirements.txt
 
 ## Training
 
-Prepare a UTF-8 corpus file with one sentence per line using standard whitespace tokenization. For example, a file called `data/ewt_train.txt`:
-
-```bash
-mkdir -p data
-# add UD EWT training sentences here or replace with your corpus file
-```
-
-Then train:
+Prepare UTF-8 training and validation files with one sentence per line and whitespace between words. To use UD English-EWT, export the training and validation splits as `data/ewt_train.txt` and `data/ewt_valid.txt`.
 
 ```bash
 python src/train.py \
@@ -47,11 +40,16 @@ python src/train.py \
   --learning-rate 1e-3
 ```
 
-You can also use a small in-memory toy dataset:
+To try training and validation without downloading a corpus:
 
 ```bash
-python src/train.py --train-file data/mini_corpus.txt --valid-file data/mini_corpus.txt --epochs 5
+mkdir -p data
+printf 'the red fox jumps\nthe blue fox runs\n' > data/toy-train.txt
+printf 'the red fox runs\nñandú moves\n' > data/toy-valid.txt
+python src/train.py --train-file data/toy-train.txt --valid-file data/toy-valid.txt --epochs 1
 ```
+
+The command prints training and validation perplexity and saves a checkpoint in `runs/char_lm` by default. Validation uses the training vocabulary and scores unseen target words as a shared `<unk>` class.
 
 ## Model notes
 
