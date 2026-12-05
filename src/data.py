@@ -29,10 +29,8 @@ def iter_sentences(path: str) -> List[List[str]]:
 
 def build_word_vocab(sentences: List[List[str]], min_freq: int = 1, unk_token: str = "<unk>") -> Tuple[dict, dict]:
     wc = Counter(tok for sent in sentences for tok in sent)
-    vocab = {token: idx for idx, (token, count) in enumerate(sorted(wc.items(), key=lambda x: (-x[1], x[0])) if False else [])}
 
-    filtered = [token for token, count in wc.items() if count >= min_freq]
-    filtered = sorted(filtered)
+    filtered = sorted(token for token, count in wc.items() if count >= min_freq and token != unk_token)
     word_to_idx = {token: idx + 1 for idx, token in enumerate(filtered)}
     word_to_idx[unk_token] = 0
     idx_to_word = {idx: token for token, idx in word_to_idx.items()}
@@ -51,23 +49,40 @@ def build_char_vocab(sentences: List[List[str]], unk_token: str = "<unk>") -> Tu
     return char_to_idx, idx_to_char
 
 
-def prepare_corpus(path: str, max_chars: int = 20, min_word_freq: int = 1) -> Tuple[dict, dict, dict, dict, List[List[int]], List[int]]:
-    """Prepare sentence data into a simple, model-friendly format."""
+def prepare_corpus(
+    path: str,
+    max_chars: int = 20,
+    min_word_freq: int = 1,
+    *,
+    word_to_idx: dict | None = None,
+    char_to_idx: dict | None = None,
+) -> Tuple[dict, dict, dict, dict, List[List[int]], List[int]]:
+    """Encode adjacent word pairs, reusing supplied training vocabularies."""
+    if max_chars < 1:
+        raise ValueError("max_chars must be positive")
     sentences = iter_sentences(path)
     if not sentences:
         raise FileNotFoundError(f"No corpus data found at {path}")
 
-    word_to_idx, idx_to_word = build_word_vocab(sentences, min_freq=min_word_freq)
-    char_to_idx, idx_to_char = build_char_vocab(sentences)
+    if word_to_idx is None:
+        word_to_idx, idx_to_word = build_word_vocab(sentences, min_freq=min_word_freq)
+    else:
+        idx_to_word = {idx: word for word, idx in word_to_idx.items()}
+    if char_to_idx is None:
+        char_to_idx, idx_to_char = build_char_vocab(sentences)
+    else:
+        idx_to_char = {idx: char for char, idx in char_to_idx.items()}
 
+    unknown_word = word_to_idx["<unk>"]
+    unknown_char = char_to_idx["<unk>"]
     char_matrix: List[List[int]] = []
     labels: List[int] = []
     for sentence in sentences:
         for word, next_word in zip(sentence, sentence[1:]):
-            chars = [char_to_idx[ch] for ch in word[:max_chars]]
+            chars = [char_to_idx.get(ch, unknown_char) for ch in word[:max_chars]]
             chars.extend([0] * (max_chars - len(chars)))
             char_matrix.append(chars)
-            labels.append(word_to_idx.get(next_word, word_to_idx["<unk>"]))
+            labels.append(word_to_idx.get(next_word, unknown_word))
 
     return word_to_idx, idx_to_word, char_to_idx, idx_to_char, char_matrix, labels
 
