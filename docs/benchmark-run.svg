@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="349" viewBox="0 0 940 349" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+<rect width="940" height="349" rx="10" fill="#ffffff" stroke="#e5e7eb"/>
+<path d="M0 10 a10 10 0 0 1 10-10 h920 a10 10 0 0 1 10 10 v26 h-940 z" fill="#f3f4f6"/>
+<line x1="0" y1="36" x2="940" y2="36" stroke="#e5e7eb"/>
+<circle cx="22" cy="18" r="5.5" fill="#d1d5db"/>
+<circle cx="42" cy="18" r="5.5" fill="#d1d5db"/>
+<circle cx="62" cy="18" r="5.5" fill="#d1d5db"/>
+<text x="470" y="22" font-size="12" fill="#6b7280" text-anchor="middle" font-family="system-ui, sans-serif">benchmarks/run_benchmark.py — recorded run, 2026-12-22</text>
+<text x="26" y="58" font-size="12.5" fill="#0f766e" font-weight="600" xml:space="preserve">$ python benchmarks/run_benchmark.py</text>
+<text x="26" y="79" font-size="12.5" fill="#374151" xml:space="preserve">train sentences 4000 pairs 61068 | dev sentences 2001 pairs 23147 | word vocab 4129 char vocab 76 | params 576,353</text>
+<text x="26" y="100" font-size="12.5" fill="#374151" xml:space="preserve">baselines: uniform ppl 4129.0 | unigram ppl 294.66</text>
+<text x="26" y="121" font-size="12.5" fill="#374151" xml:space="preserve">epoch 1/8 train_ppl 487.95 valid_ppl 232.39 (17.5s, 3481 pairs/s)</text>
+<text x="26" y="142" font-size="12.5" fill="#374151" xml:space="preserve">epoch 2/8 train_ppl 292.94 valid_ppl 182.24 (15.9s, 3848 pairs/s)</text>
+<text x="26" y="163" font-size="12.5" fill="#374151" xml:space="preserve">epoch 3/8 train_ppl 224.72 valid_ppl 179.30 (16.3s, 3749 pairs/s)</text>
+<text x="26" y="184" font-size="12.5" fill="#0f766e" font-weight="600" xml:space="preserve">epoch 4/8 train_ppl 187.79 valid_ppl 173.78 (16.4s, 3728 pairs/s)</text>
+<text x="26" y="205" font-size="12.5" fill="#374151" xml:space="preserve">epoch 5/8 train_ppl 162.21 valid_ppl 181.25 (16.3s, 3748 pairs/s)</text>
+<text x="26" y="226" font-size="12.5" fill="#374151" xml:space="preserve">epoch 6/8 train_ppl 141.78 valid_ppl 178.91 (17.9s, 3411 pairs/s)</text>
+<text x="26" y="247" font-size="12.5" fill="#374151" xml:space="preserve">epoch 7/8 train_ppl 127.64 valid_ppl 181.80 (15.3s, 3988 pairs/s)</text>
+<text x="26" y="268" font-size="12.5" fill="#374151" xml:space="preserve">epoch 8/8 train_ppl 116.62 valid_ppl 197.79 (16.9s, 3616 pairs/s)</text>
+<text x="26" y="310" font-size="12.5" fill="#111827" font-weight="600" xml:space="preserve">final valid ppl 197.79 (best epoch 4: 173.78) | eval 12684 pairs/s | batch-1 median 0.25 ms</text>
+</svg>

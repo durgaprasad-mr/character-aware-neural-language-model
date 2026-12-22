@@ -18,6 +18,8 @@ A compact PyTorch implementation of a character-aware neural language model insp
 - `src/train.py`: training and validation pipeline
 - `benchmarks/run_benchmark.py`: measured CPU benchmark (see Results)
 - `benchmarks/results.json`: raw numbers from the recorded run
+- `docs/benchmark-run.svg`: recorded-run output panel shown under Results
+- `docs/benchmark-results.svg`: validation perplexity chart shown under Results
 - `README.md`: usage and project notes
 
 ## Installation
@@ -73,6 +75,10 @@ Use the UD English-EWT dataset or another sentence-tokenized English corpus. The
 Measured on 2026-12-22 with `python benchmarks/run_benchmark.py` (single run, seed 42). The script downloads UD English-EWT, trains on an evenly spaced subset of 4,000 of the 12,544 training sentences (61,068 next-word pairs), and evaluates on the full dev split (2,001 sentences, 23,147 pairs). Raw numbers are in [`benchmarks/results.json`](benchmarks/results.json).
 
 **Read the caveat first:** this model predicts the next word from the characters of the single previous word only, so this is a bigram-style task. Its perplexity is **not** comparable to full-context language-model perplexities reported in the literature.
+
+![Terminal output from the recorded benchmark run: per-epoch train and validation perplexity, best epoch 4 at 173.78](docs/benchmark-run.svg)
+
+*Recorded run output (2026-12-22), epoch 4 highlighted; the same values are in [`benchmarks/results.json`](benchmarks/results.json).*
 
 | Metric (dev split) | Value |
 | --- | --- |
