@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420" font-family="system-ui, sans-serif">
+<rect width="720" height="420" fill="#ffffff"/>
+<text x="70" y="28" font-size="16" font-weight="600" fill="#111827">Validation next-word perplexity by epoch</text>
+<text x="70" y="46" font-size="11" fill="#6b7280">UD English-EWT dev split, bigram task (previous word only)</text>
+<line x1="70" y1="364.0" x2="696" y2="364.0" stroke="#e5e7eb" stroke-width="1"/><text x="62" y="368.0" font-size="11" fill="#6b7280" text-anchor="end">0</text>
+<line x1="70" y1="285.0" x2="696" y2="285.0" stroke="#e5e7eb" stroke-width="1"/><text x="62" y="289.0" font-size="11" fill="#6b7280" text-anchor="end">80</text>
+<line x1="70" y1="206.0" x2="696" y2="206.0" stroke="#e5e7eb" stroke-width="1"/><text x="62" y="210.0" font-size="11" fill="#6b7280" text-anchor="end">159</text>
+<line x1="70" y1="127.0" x2="696" y2="127.0" stroke="#e5e7eb" stroke-width="1"/><text x="62" y="131.0" font-size="11" fill="#6b7280" text-anchor="end">239</text>
+<line x1="70" y1="48.0" x2="696" y2="48.0" stroke="#e5e7eb" stroke-width="1"/><text x="62" y="52.0" font-size="11" fill="#6b7280" text-anchor="end">318</text>
+<text x="70.0" y="384" font-size="11" fill="#6b7280" text-anchor="middle">1</text>
+<text x="159.4" y="384" font-size="11" fill="#6b7280" text-anchor="middle">2</text>
+<text x="248.9" y="384" font-size="11" fill="#6b7280" text-anchor="middle">3</text>
+<text x="338.3" y="384" font-size="11" fill="#6b7280" text-anchor="middle">4</text>
+<text x="427.7" y="384" font-size="11" fill="#6b7280" text-anchor="middle">5</text>
+<text x="517.1" y="384" font-size="11" fill="#6b7280" text-anchor="middle">6</text>
+<text x="606.6" y="384" font-size="11" fill="#6b7280" text-anchor="middle">7</text>
+<text x="696.0" y="384" font-size="11" fill="#6b7280" text-anchor="middle">8</text>
+<text x="383" y="408" font-size="12" fill="#374151" text-anchor="middle">Epoch</text>
+<line x1="70" y1="71.4" x2="696" y2="71.4" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="5 4"/><text x="696" y="65.4" font-size="11" fill="#6b7280" text-anchor="end">unigram baseline 294.7</text>
+<polyline points="70.0,133.2 159.4,183.0 248.9,186.0 338.3,191.4 427.7,184.0 517.1,186.3 606.6,183.5 696.0,167.6" fill="none" stroke="#0f766e" stroke-width="2.5"/>
+<circle cx="70.0" cy="133.2" r="3.5" fill="#0f766e"/>
+<circle cx="159.4" cy="183.0" r="3.5" fill="#0f766e"/>
+<circle cx="248.9" cy="186.0" r="3.5" fill="#0f766e"/>
+<circle cx="338.3" cy="191.4" r="3.5" fill="#0f766e"/>
+<circle cx="427.7" cy="184.0" r="3.5" fill="#0f766e"/>
+<circle cx="517.1" cy="186.3" r="3.5" fill="#0f766e"/>
+<circle cx="606.6" cy="183.5" r="3.5" fill="#0f766e"/>
+<circle cx="696.0" cy="167.6" r="3.5" fill="#0f766e"/>
+<text x="696.0" y="157.6" font-size="12" font-weight="600" fill="#0f766e" text-anchor="end">197.8</text>
+</svg>

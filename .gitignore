@@ -218,3 +218,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Benchmark corpus download and local runs
+benchmarks/data/
+runs/
+.pip-tmp/
