@@ -66,6 +66,10 @@ This design is especially useful when modeling rare and out-of-vocabulary words,
 
 Use the UD English-EWT dataset or another sentence-tokenized English corpus. The parser in `src/data.py` can be adapted to the UD EWT directory layout if you have a full annotated treebank available.
 
+## Results
+
+No benchmark perplexity is published for this repo yet. The training command above prints training and validation perplexity for the corpus and settings you run it with; a number is only meaningful alongside that corpus, split, and configuration, so none is quoted here until a run on UD English-EWT is recorded with those details.
+
 ## License
 
-This project is intended as a research and educational implementation.
+MIT. See [LICENSE](LICENSE).
